@@ -105,15 +105,13 @@
           <p class="tile__vertical">Here Come<br> the Animals!</p>
         </div>
 
-        <div class="tile tile--reel" data-load style="--i:5">
-          <video class="tile__video" data-ambient muted loop playsinline preload="none" poster="assets/img/reel-poster.jpg" aria-label="Instagram Reel for Here Come the Animals!, playing silently">
-            <source src="assets/video/reel_instagram_9x16_720p.mp4" type="video/mp4">
-          </video>
-          <button class="tile__pause" type="button" data-ambient-toggle aria-pressed="false" aria-label="Pause the background video">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          </button>
-        </div>
+        <figure class="tile tile--photo tile--lion" data-load style="--i:5">
+          <picture>
+            <source type="image/webp" srcset="assets/img/concert-lion-520.webp 520w, assets/img/concert-lion-960.webp 960w" sizes="(min-width: 1024px) 18vw, 32vw">
+            <img src="assets/img/concert-lion.jpg" alt="The lion from the concert on the big screen, above three HKNME violinists playing to the children." width="720" height="1440">
+          </picture>
+          <figcaption class="credit">Photo: HKNME</figcaption>
+        </figure>
 
         <div class="tile tile--yellow tile--zh" data-load style="--i:6">
           <p lang="zh-Hant">動物<br>來了！</p>

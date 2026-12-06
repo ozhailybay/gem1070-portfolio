@@ -1,7 +1,5 @@
 /* GEM1070 portfolio · small progressive enhancements, no dependencies */
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   /* ---------- scroll reveals ---------- */
   // A clipped element reports no intersection, so image frames are watched
   // through their parent figure and the class lands on the frame itself.
@@ -120,45 +118,6 @@
       if (!tocPanel.hidden && !e.target.closest('[data-toc]')) setOpen(false);
     });
     window.matchMedia('(min-width: 1100px)').addEventListener('change', () => setOpen(false));
-  }
-
-  /* ---------- ambient reel in the hero ---------- */
-  const ambient = document.querySelector('[data-ambient]');
-  const ambientToggle = document.querySelector('[data-ambient-toggle]');
-  if (ambient) {
-    let userPaused = false;
-    let reduceMotionOverride = false;
-    const saveData = navigator.connection && navigator.connection.saveData;
-    const allowed = () => !userPaused && (reduceMotionOverride || (!reduceMotion.matches && !saveData));
-
-    const setPaused = (paused) => {
-      if (!ambientToggle) return;
-      ambientToggle.setAttribute('aria-pressed', String(paused));
-      ambientToggle.setAttribute('aria-label', paused ? 'Play the background video' : 'Pause the background video');
-    };
-
-    const tryPlay = () => {
-      if (!allowed()) { setPaused(true); return; }
-      ambient.preload = 'auto';
-      const p = ambient.play();
-      if (p && p.catch) p.catch(() => setPaused(true));
-      setPaused(false);
-    };
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) tryPlay();
-        else ambient.pause();
-      }, { threshold: 0.2 }).observe(ambient);
-    } else {
-      tryPlay();
-    }
-
-    ambientToggle?.addEventListener('click', () => {
-      if (ambient.paused) { userPaused = false; reduceMotionOverride = true; ambient.preload = 'auto'; ambient.play(); setPaused(false); }
-      else { userPaused = true; ambient.pause(); setPaused(true); }
-    });
-    reduceMotion.addEventListener?.('change', () => { if (reduceMotion.matches && !reduceMotionOverride) { ambient.pause(); setPaused(true); } });
   }
 
   /* ---------- click-to-play players ---------- */
