@@ -26,12 +26,11 @@ Pages rebuilds in about a minute.
 
 1. Share the Google Drive folder with the lecturer as Viewer (the two "click here" links and "All final files" point there).
 2. Paste the site link into line 3 of the Word file ("Online portfolio: ...").
-3. AI Query List row 6 (site building) is on the site; add the same row to the Word appendix and check its wording.
 
 ## Rules kept
 
 - Essay text identical to `portfolio.md` (628 words; only straight quotes set as typographic quotes).
 - Figure 1 shown at its full 16:9 frame, not cropped.
 - HKNME concert photos credited "Photo: HKNME".
-- "Words: 628", References and the AI statement at the end.
+- "Words: 628", References and the AI statement at the end. The AI Query List itself is only in the Word file.
 - `noindex` meta tag: the page will not appear in search engines.
